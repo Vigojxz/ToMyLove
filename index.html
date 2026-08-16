@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special for My Love ❤️</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            love: {
+              50: '#fff0f3',
+              100: '#ffccd5',
+              200: '#ffb3c1',
+              300: '#ff8fa3',
+              400: '#ff758f',
+              500: '#ff4d6d',
+              600: '#c9184a',
+              700: '#a4133c',
+              800: '#800f2f',
+              900: '#590d22',
+            }
+          },
+          fontFamily: {
+            cursive: ['"Dancing Script"', 'cursive'],
+            sans: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffccd5 0%, #fff0f3 50%, #ffb3c1 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Floating Hearts Background Animation */
+    .heart-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-particle {
+      position: absolute;
+      list-style: none;
+      display: block;
+      color: rgba(255, 77, 109, 0.4);
+      animation: floatUp 10s linear infinite;
+      bottom: -150px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+        border-radius: 0;
+      }
+      100% {
+        transform: translateY(-1000px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Keypad Pin Input */
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #ff4d6d;
+      transition: all 0.2s ease;
+    }
+
+    .pin-dot.filled {
+      background-color: #ff4d6d;
+      box-shadow: 0 0 10px #ff4d6d;
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-10px); }
+      40%, 80% { transform: translateX(10px); }
+    }
+
+    /* Soft Glow Effects */
+    .glow-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(201, 24, 74, 0.15);
+    }
+  </style>
+</head>
+<body class="relative text-gray-800 antialiased flex flex-col justify-between min-h-screen">
+
+  <!-- Partikel Hati di Latar Belakang -->
+  <ul class="heart-bg" id="heartContainer"></ul>
+
+  <!-- PAGE 1: PASSCODE LOCK PAGE -->
+  <div id="lockScreen" class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="glow-card max-w-md w-full rounded-3xl p-8 text-center border border-white/60 shadow-2xl transition-all duration-500">
+      
+      <!-- Icon Gembok / Hati -->
+      <div class="mb-4 inline-flex items-center justify-center w-20 h-20 rounded-full bg-love-100 text-love-500 text-3xl shadow-inner animate-pulse">
+        <i class="fa-solid font-bold fa-lock-open" id="lockIcon"></i>
+      </div>
+
+      <h1 class="text-2xl font-bold text-love-700 mb-1">Ruang Rahasia Kita ❤️</h1>
+      <p class="text-sm text-gray-600 mb-6">Masukkan 6 digit kode rahasia tanggal spesial kita untuk membuka pesan manis ini!</p>
+
+      <!-- Pin Dots Display -->
+      <div id="pinDots" class="flex justify-center gap-3 mb-8">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+
+      <!-- Pesan Error -->
+      <p id="errorMessage" class="text-xs text-red-500 font-medium h-4 mb-4 opacity-0 transition-opacity">
+        Kode salah sayang! Coba ingat tanggal pertama kita bertemu/jadian 💕
+      </p>
+
+      <!-- Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-4 max-w-xs mx-auto mb-4">
+        <button onclick="pressNum('1')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">1</button>
+        <button onclick="pressNum('2')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">2</button>
+        <button onclick="pressNum('3')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">3</button>
+        <button onclick="pressNum('4')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">4</button>
+        <button onclick="pressNum('5')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">5</button>
+        <button onclick="pressNum('6')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">6</button>
+        <button onclick="pressNum('7')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">7</button>
+        <button onclick="pressNum('8')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">8</button>
+        <button onclick="pressNum('9')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">9</button>
+        <button onclick="clearPin()" class="h-14 rounded-2xl bg-red-50 hover:bg-red-100 text-sm font-semibold text-red-600 transition active:scale-95 border border-red-100 flex items-center justify-center">C</button>
+        <button onclick="pressNum('0')" class="h-14 rounded-2xl bg-white shadow-sm hover:bg-love-50 text-xl font-semibold text-love-800 transition active:scale-95 border border-love-100">0</button>
+        <button onclick="deleteNum()" class="h-14 rounded-2xl bg-gray-50 hover:bg-gray-100 text-base text-gray-600 transition active:scale-95 border border-gray-200 flex items-center justify-center">
+          <i class="fa-solid fa-backspace"></i>
+        </button>
+      </div>
+
+      <div class="text-xs text-gray-400 mt-2">
+        <i class="fa-solid fa-hint"></i> Hint default: <span class="font-mono bg-love-50 px-2 py-0.5 rounded text-love-600">120324</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: MAIN CONTENT PAGE (SURAT PUITIS & GALERI) -->
+  <div id="mainContent" class="hidden relative z-10 opacity-0 transition-opacity duration-700 pb-16">
+    
+    <!-- Top Header -->
+    <header class="text-center py-10 px-4">
+      <div class="inline-block p-2 bg-white/70 rounded-full shadow-md backdrop-blur-md mb-3">
+        <span class="px-4 py-1.5 bg-love-500 text-white rounded-full text-xs font-semibold tracking-wider uppercase">
+          Happy Special Day My Love
+        </span>
+      </div>
+      <h1 class="font-cursive text-5xl md:text-6xl text-love-700 font-bold mb-2">Untuk Kamu, Semestaku ✨</h1>
+      <p class="text-gray-600 max-w-md mx-auto text-sm">Terima kasih telah hadir dan membuat setiap hari dalam hidupku terasa bagai puisi yang indah.</p>
+    </header>
+
+    <!-- SECTION 1: SURAT PUITIS / UCAPAN MANIS -->
+    <section class="max-w-3xl mx-auto px-4 mb-16">
+      <div class="glow-card rounded-3xl p-8 md:p-12 relative overflow-hidden border border-white">
+        <!-- Decoration Hati -->
+        <i class="fa-solid fa-heart text-love-100 text-9xl absolute -right-8 -bottom-8 pointer-events-none"></i>
+        
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full bg-love-500 flex items-center justify-center text-white shadow-md">
+              <i class="fa-solid fa-feather-pointed"></i>
+            </div>
+            <h2 class="font-cursive text-3xl text-love-700 font-semibold">Bait-Bait Untukmu</h2>
+          </div>
+
+          <div class="space-y-4 text-gray-700 leading-relaxed font-light text-base md:text-lg">
+            <p>
+              "Di antara miliaran manusia di dunia, hatiku memilihmu tanpa ragu. Bersamamu, hal-hal sederhana berubah menjadi momen luar biasa yang selalu ingin kuulang."
+            </p>
+            <p>
+              Kamu adalah jawaban dari setiap doa-doa tenangku, senyumanmu adalah penawar terbaik saat hariku terasa berat, dan pelukanmu adalah tempat paling aman tempatku pulang.
+            </p>
+            <p>
+              Terima kasih sudah melangkah sejauh ini bersamaku. Mari terus merajut tawa, melewati duka, dan mengukir jutaan kenangan manis lainnya di masa depan.
+            </p>
+            <p class="font-cursive text-2xl text-love-600 font-bold pt-4 text-right">
+              Aku mencintaimu, selalu dan selamanya. ❤️
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GALERI FOTO KENANGAN -->
+    <section class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="font-cursive text-4xl text-love-800 font-bold mb-1">Galeri Kenangan Kita</h2>
+        <p class="text-gray-600 text-sm">Setiap foto menyimpan cerita dan kehangatan rasa.</p>
+      </div>
+
+      <!-- Photo Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Photo Card 1 -->
+        <div class="group glow-card rounded-2xl overflow-hidden p-3 transition duration-300 hover:-translate-y-2 cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80', 'Awal Cerita Kita', 'Momen indah saat kita menghabiskan waktu bersama di sudut kota favorit.')">
+          <div class="relative h-64 overflow-hidden rounded-xl">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80" alt="Foto Pacar" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+              <span class="text-white text-xs font-light"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Klik untuk memperbesar</span>
+            </div>
+          </div>
+          <div class="p-3">
+            <h3 class="font-semibold text-love-700">Senyuman Favoritku</h3>
+            <p class="text-xs text-gray-500 mt-1">Saat kamu tertawa lepas, duniamu terasa begitu terang.</p>
+          </div>
+        </div>
+
+        <!-- Photo Card 2 -->
+        <div class="group glow-card rounded-2xl overflow-hidden p-3 transition duration-300 hover:-translate-y-2 cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80', 'Jalan Bergandengan', 'Langkah manis yang selalu membuatku merasa aman.')">
+          <div class="relative h-64 overflow-hidden rounded-xl">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="Foto Kenangan" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+              <span class="text-white text-xs font-light"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Klik untuk memperbesar</span>
+            </div>
+          </div>
+          <div class="p-3">
+            <h3 class="font-semibold text-love-700">Petualangan Bersama</h3>
+            <p class="text-xs text-gray-500 mt-1">Momen liburan sederhana yang tidak akan pernah kulupakan.</p>
+          </div>
+        </div>
+
+        <!-- Photo Card 3 -->
+        <div class="group glow-card rounded-2xl overflow-hidden p-3 transition duration-300 hover:-translate-y-2 cursor-pointer" onclick="openModal('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80', 'Kencan Senja', 'Menikmati langit sore bersama secangkir kopi dan ceritamu.')">
+          <div class="relative h-64 overflow-hidden rounded-xl">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="Foto Bersama" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+              <span class="text-white text-xs font-light"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Klik untuk memperbesar</span>
+            </div>
+          </div>
+          <div class="p-3">
+            <h3 class="font-semibold text-love-700">Tatapan Penuh Makna</h3>
+            <p class="text-xs text-gray-500 mt-1">Tanpa kata-kata pun, aku tahu kita saling mengerti.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer Interaktif -->
+    <footer class="mt-20 text-center text-xs text-love-800">
+      <p class="mb-2">Dibuat khusus dengan sepenuh cinta ❤️</p>
+      <button onclick="lockAgain()" class="text-love-600 underline hover:text-love-800 transition">
+        <i class="fa-solid fa-lock mr-1"></i>Kunci Kembali Halaman
+      </button>
+    </footer>
+  </div>
+
+  <!-- MODAL ZOOM FOTO -->
+  <div id="photoModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+    <div class="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl scale-95 transition-transform duration-300 id-modal-box">
+      <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/50 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-black transition z-20">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="max-h-[70vh] overflow-hidden bg-black flex items-center justify-center">
+        <img id="modalImg" src="" alt="Zoom Photo" class="max-h-[70vh] object-contain w-full">
+      </div>
+      <div class="p-6 bg-white">
+        <h3 id="modalTitle" class="font-bold text-xl text-love-700"></h3>
+        <p id="modalDesc" class="text-sm text-gray-600 mt-2"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // KODE RAHASIA (Bisa diganti sesuai keinginan, misal tanggal jadian: '120324')
+    const SECRET_CODE = "120324";
+    let currentInput = "";
+
+    const lockScreen = document.getElementById("lockScreen");
+    const mainContent = document.getElementById("mainContent");
+    const pinDots = document.querySelectorAll(".pin-dot");
+    const errorMessage = document.getElementById("errorMessage");
+    const lockIcon = document.getElementById("lockIcon");
+
+    // Dynamic Floating Hearts Background
+    function createHearts() {
+      const heartContainer = document.getElementById("heartContainer");
+      const heartCount = 15;
+      
+      for(let i = 0; i < heartCount; i++) {
+        const li = document.createElement("li");
+        li.classList.add("heart-particle");
+        li.innerHTML = '<i class="fa-solid fa-heart"></i>';
+        
+        // Random size and positioning
+        const size = Math.floor(Math.random() * 20) + 12;
+        const left = Math.floor(Math.random() * 100);
+        const duration = Math.floor(Math.random() * 8) + 6;
+        const delay = Math.floor(Math.random() * 5);
+
+        li.style.fontSize = `${size}px`;
+        li.style.left = `${left}%`;
+        li.style.animationDuration = `${duration}s`;
+        li.style.animationDelay = `${delay}s`;
+
+        heartContainer.appendChild(li);
+      }
+    }
+
+    // Passcode Handling Logic
+    function pressNum(num) {
+      if (currentInput.length < 6) {
+        currentInput += num;
+        updateDots();
+
+        if (currentInput.length === 6) {
+          setTimeout(checkCode, 200);
+        }
+      }
+    }
+
+    function deleteNum() {
+      if (currentInput.length > 0) {
+        currentInput = currentInput.slice(0, -1);
+        updateDots();
+        errorMessage.classList.add("opacity-0");
+      }
+    }
+
+    function clearPin() {
+      currentInput = "";
+      updateDots();
+      errorMessage.classList.add("opacity-0");
+    }
+
+    function updateDots() {
+      pinDots.forEach((dot, index) => {
+        if (index < currentInput.length) {
+          dot.classList.add("filled");
+        } else {
+          dot.classList.remove("filled");
+        }
+      });
+    }
+
+    function checkCode() {
+      if (currentInput === SECRET_CODE) {
+        // Unlock Success
+        lockIcon.className = "fa-solid fa-heart text-love-500 animate-bounce";
+        errorMessage.classList.add("opacity-0");
+
+        setTimeout(() => {
+          lockScreen.classList.add("opacity-0", "transition-opacity", "duration-500");
+          setTimeout(() => {
+            lockScreen.classList.add("hidden");
+            mainContent.classList.remove("hidden");
+            setTimeout(() => {
+              mainContent.classList.remove("opacity-0");
+            }, 50);
+          }, 500);
+        }, 600);
+
+      } else {
+        // Unlock Failed (Shake Animation)
+        const card = lockScreen.querySelector(".glow-card");
+        card.classList.add("shake");
+        errorMessage.classList.remove("opacity-0");
+        
+        setTimeout(() => {
+          card.classList.remove("shake");
+          clearPin();
+        }, 500);
+      }
+    }
+
+    function lockAgain() {
+      mainContent.classList.add("opacity-0");
+      setTimeout(() => {
+        mainContent.classList.add("hidden");
+        lockScreen.classList.remove("hidden");
+        setTimeout(() => {
+          lockScreen.classList.remove("opacity-0");
+          lockIcon.className = "fa-solid fa-lock text-love-500";
+          clearPin();
+        }, 50);
+      }, 500);
+    }
+
+    // Modal Image Functions
+    function openModal(imgSrc, title, desc) {
+      const modal = document.getElementById("photoModal");
+      const modalImg = document.getElementById("modalImg");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+
+      modalImg.src = imgSrc;
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+
+      modal.classList.remove("hidden");
+      setTimeout(() => {
+        modal.classList.remove("opacity-0");
+      }, 10);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("photoModal");
+      modal.classList.add("opacity-0");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+      }, 300);
+    }
+
+    // Initialize Page
+    window.onload = function() {
+      createHearts();
+    };
+  </script>
+</body>
+</html>
+
